@@ -17,15 +17,23 @@
 
 module "s3_bucket" {
   source  = "terraform-aws-modules/s3-bucket/aws"
-  version = "~> 3.6"
+  version = "3.15.2"
 
   bucket_prefix            = var.s3_bucket_prefix
   acl                      = "private"
   control_object_ownership = true
   object_ownership         = "ObjectWriter"
-  force_destroy            = true
+  force_destroy            = false
   attach_policy            = true
   policy                   = data.aws_iam_policy_document.s3.json
+
+  server_side_encryption_configuration = {
+    rule = {
+      apply_server_side_encryption_by_default = {
+        sse_algorithm = "AES256"
+      }
+    }
+  }
 }
 
 resource "aws_iam_user" "s3" {

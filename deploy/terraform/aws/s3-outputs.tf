@@ -16,27 +16,28 @@
 # under the License.
 
 output "s3_address" {
-  value = module.s3_bucket.s3_bucket_bucket_domain_name
+  value       = module.s3_bucket.s3_bucket_bucket_domain_name
   description = "S3 address"
 }
 
 output "s3_access_key" {
-  value = aws_iam_access_key.s3.id
+  value       = aws_iam_access_key.s3.id
+  sensitive   = true
   description = "S3 access key"
 }
 
 output "s3_secret" {
-  value     = aws_iam_access_key.s3.secret
-  sensitive = true
+  value       = aws_iam_access_key.s3.secret
+  sensitive   = true
   description = "S3 access secret"
 }
 
 output "s3_bucket" {
-  value = module.s3_bucket.s3_bucket_id
+  value       = module.s3_bucket.s3_bucket_id
   description = "S3 bucket name"
 }
 
 output "s3_regional_domain_name" {
-  value = module.s3_bucket.s3_bucket_bucket_regional_domain_name
+  value       = module.s3_bucket.s3_bucket_bucket_regional_domain_name
   description = "S3 regional domain name"
 }
