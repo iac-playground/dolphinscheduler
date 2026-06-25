@@ -17,12 +17,16 @@
 
 variable "aws_access_key" {
   type        = string
-  description = "AWS access key"
+  description = "Optional AWS access key for Packer builds only; Terraform uses the default credential chain"
+  default     = ""
+  sensitive   = true
 }
 
 variable "aws_secret_key" {
   type        = string
-  description = "AWS secret key"
+  description = "Optional AWS secret key for Packer builds only; Terraform uses the default credential chain"
+  default     = ""
+  sensitive   = true
 }
 
 variable "aws_region" {
